@@ -53,12 +53,14 @@ module.exports = async function (context, req) {
   try {
     const res = await fetch(endpoint, {
       method: 'POST',
-      headers: { 'content-type': 'application/json', authorization: 'Bearer ' + key },
+      // Bearer for OpenAI-compatible providers (Nebius); api-key for Azure OpenAI.
+      headers: { 'content-type': 'application/json', authorization: 'Bearer ' + key, 'api-key': key },
       body: JSON.stringify({
-        model, temperature: 0.2,
+        model, temperature: 0.2, max_tokens: 900,
         messages: [
           { role: 'system', content: system },
-          { role: 'user', content: '<log>\n' + log + '\n</log>' },
+          // Cap AI input (head + tail) so a huge log cannot burn the budget.
+          { role: 'user', content: '<log>\n' + (log.length > 16000 ? log.slice(0, 4000) + '\n...[truncated]...\n' + log.slice(-12000) : log) + '\n</log>' },
         ],
       }),
     });
