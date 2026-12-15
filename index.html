@@ -15,30 +15,28 @@
 <main class="wrap">
   <header>
     <h1>🩺 CrashMD</h1>
-    <p class="tag">The Minecraft crash-log doctor. Paste the log — get a prescription, not a stack trace.</p>
+    <p class="tag">Your modpack flatlined? Paste the crash log. I'll read the autopsy, quote the evidence, and prescribe the fix — no invented mods, no 'have you tried removing everything?'</p>
     <p class="counter" id="counter" title="Counts on this device for now; server counter comes with the API">Diagnosed 0 logs · Fixed 0</p>
   </header>
 
   <section class="card">
-    <label for="log">Your crash report or latest.log</label>
-    <textarea id="log" rows="12" spellcheck="false" placeholder="Paste the full crash report (crash-reports/…) or logs/latest.log here. The whole file — the diagnosis lives in the details."></textarea>
+    <label for="log">The patient: crash report or latest.log</label>
+    <textarea id="log" rows="12" spellcheck="false" placeholder="Paste the WHOLE file (crash-reports/crash-*.txt or logs/latest.log). The last 3 lines are gossip; the full log is evidence."></textarea>
     <div class="row">
-      <button id="diagnose" class="primary">Diagnose</button>
+      <button id="diagnose" class="primary">🩺 Diagnose it</button>
       <label class="btn" for="file">Upload .log / .txt</label>
       <input id="file" type="file" accept=".log,.txt,text/plain" hidden>
-      <button id="sample" class="ghost">Try a sample log</button>
-      <label class="roast"><input type="checkbox" id="roast"> Roast mode</label>
+      <button id="sample" class="ghost">No log handy? Try a sample corpse</button>
+      <label class="roast"><input type="checkbox" id="roast"> 🔥 Roast mode (bedside manner: off)</label>
     </div>
     <p class="hint" id="sample-note" hidden>Sample below is <strong>synthetic</strong> (written for demo, not a real player's log).</p>
-    <p class="hint">Known signatures are matched in your browser. Only if the rules cannot match is the log sent to the diagnosis API for the labelled AI fallback — remove anything private (server addresses, usernames) before pasting if that matters to you.</p>
+    <p class="hint">Privacy, plainly: known signatures match locally in your browser. Only unmatched logs go to the diagnosis API for the labelled AI fallback — scrub server IPs/usernames first if that matters to you.</p>
   </section>
 
   <section id="result" class="card prescription" hidden aria-live="polite"></section>
 
   <footer>
-    <p>Rules-first diagnosis: known crash signatures are matched locally and labelled
-    <em>known issue</em>. Anything the rules cannot prove is said plainly — no invented mods.
-    AI fallback (labelled <em>AI inference</em>) arrives via the API; the key never lives in this page.</p>
+    <p>How the clinic works: deterministic rules first (labelled <em>known issue</em>, evidence quoted verbatim), AI only as labelled fallback (<em>AI inference</em>). If the log can't prove it, we say so — a confident wrong answer is just a second crash with better formatting.</p>
   </footer>
 </main>
 <script src="parser.js"></script>
