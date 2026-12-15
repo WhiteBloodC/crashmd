@@ -71,7 +71,12 @@ module.exports = async function (context, req) {
     // Schema validation — reject anything off-shape, keep the rules result.
     const ok = parsed && typeof parsed.title === 'string' && typeof parsed.summary === 'string' &&
       Array.isArray(parsed.steps) && parsed.steps.every(s => typeof s === 'string') &&
-      ['low', 'medium', 'medium-high', 'high'].includes(parsed.confidence);
+      ['low', 'medium', 'medium-high', 'high'].includes(parsed.confidence) &&
+      // Anti-hallucination / anti-injection: quoted evidence and any named
+      // suspect must actually appear in the submitted log, verbatim.
+      Array.isArray(parsed.evidence) && parsed.evidence.length > 0 &&
+      parsed.evidence.every(e => typeof e === 'string' && e.length >= 8 && log.includes(e)) &&
+      (parsed.suspect == null || (typeof parsed.suspect === 'string' && log.toLowerCase().includes(parsed.suspect.toLowerCase())));
     if (!ok) { context.res = { status: 200, body: rule }; return; }
     context.res = { status: 200, body: { ...parsed, id: 'ai-fallback', source: 'ai-inference', meta: rule.meta } };
   } catch (e) {
