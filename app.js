@@ -57,7 +57,7 @@ async function loadServerStats() {
 function postStat(event, category, source, comment) {
   try {
     fetch('/api/stats', {
-      method: 'POST', headers: { 'content-type': 'application/json' },
+      method: 'POST', headers: { 'content-type': 'application/json', 'x-session-id': sessionId() },
       body: JSON.stringify({ event, category: category || 'unknown', source: source || 'web', comment: comment || '' }),
       keepalive: true,
     }).then(() => loadServerStats()).catch(() => {});
@@ -197,11 +197,19 @@ function fromHash() {
 /* AI fallback stub: only called when rules say no-match AND an API is deployed.
    The API key lives in Azure app settings, never in this file. Until then the
    rules result (labelled known-issue / low confidence) is what users see. */
+function sessionId() {
+  try {
+    let id = localStorage.getItem('crashmd-session');
+    if (!id) { id = Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem('crashmd-session', id); }
+    return id;
+  } catch { return 'anon'; }
+}
+
 async function aiFallback(logText, ruleResult) {
   if (ruleResult.id !== 'no-match' && ruleResult.id !== 'insufficient') return ruleResult;
   try {
     const res = await fetch('/api/diagnose', {
-      method: 'POST', headers: { 'content-type': 'application/json' },
+      method: 'POST', headers: { 'content-type': 'application/json', 'x-session-id': sessionId() },
       body: JSON.stringify({ log: logText.slice(0, 60000), meta: ruleResult.meta }),
     });
     if (!res.ok) return ruleResult;
