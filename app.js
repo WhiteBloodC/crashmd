@@ -67,11 +67,18 @@ function render(d) {
   ].filter(Boolean).join(' · ') || 'Unknown pack (log had no version details)';
 
   const dl = el('dl');
-  const row = (k, v) => { dl.append(el('dt', k), el('dd', v)); };
+  const row = (k, v) => {
+    const dd = el('dd');
+    if (v && v.nodeType) dd.append(v); else dd.textContent = v;
+    dl.append(el('dt', k), dd);
+  };
   row('Patient', patient);
   row('Symptoms', meta.description || meta.exception || 'Crash on load / in world / on connect (see evidence)');
   row('Diagnosis', (roast ? ROAST.intro + ' ' : '') + d.summary);
-  row('Confidence', d.confidence + ' · ' + (d.source === 'ai-inference' ? 'AI inference' : 'known issue (rule match)'));
+  const conf = el('span', null, 'conf');
+  conf.append(el('span', d.confidence, 'badge'),
+    document.createTextNode(d.source === 'ai-inference' ? 'AI inference' : 'known issue (rule match)'));
+  row('Confidence', conf);
   if (d.missingInfo && d.missingInfo.length) row('Still missing', d.missingInfo.join('; '));
   box.append(dl);
 
@@ -99,8 +106,8 @@ function render(d) {
   box.append(el('p', (roast ? ROAST.ordersPrefix : "Doctor's orders: ") + d.orders, 'orders'));
 
   const actions = el('div', null, 'row');
-  const fixedBtn = el('button', '✅ Fixed it', 'primary');
-  const notBtn = el('button', '❌ Still crashing', 'ghost');
+  const fixedBtn = el('button', 'Fixed it', 'primary');
+  const notBtn = el('button', 'Still crashing', 'ghost');
   const shareBtn = el('button', 'Copy share link', 'ghost');
   const note = el('span', '', 'hint');
   fixedBtn.onclick = () => vote(true, fixedBtn, notBtn, note);
@@ -113,6 +120,7 @@ function render(d) {
   };
   actions.append(fixedBtn, notBtn, shareBtn, note);
   box.append(actions);
+  box.classList.remove('enter'); void box.offsetWidth; box.classList.add('enter');
   box.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
@@ -162,23 +170,50 @@ async function aiFallback(logText, ruleResult) {
 async function runDiagnose() {
   const text = $('log').value;
   if (!text.trim()) { $('log').focus(); return; }
-  const rule = window.CrashMD.diagnose(text);
-  const c = counts(); c.diagnosed++; saveCounts(c);
-  const result = await aiFallback(text, rule);
-  if (previous) result.comparison = window.CrashMD.compareDiagnoses(previous, result);
-  previous = result;
-  render(result);
+  const btn = $('diagnose');
+  btn.disabled = true; btn.textContent = 'Diagnosing…';
+  try {
+    const rule = window.CrashMD.diagnose(text);
+    const c = counts(); c.diagnosed++; saveCounts(c);
+    const result = await aiFallback(text, rule);
+    if (previous) result.comparison = window.CrashMD.compareDiagnoses(previous, result);
+    previous = result;
+    render(result);
+  } finally {
+    btn.disabled = false; btn.textContent = 'Diagnose it';
+  }
 }
 
-$('diagnose').onclick = runDiagnose;
-$('sample').onclick = () => { $('log').value = SAMPLE; $('sample-note').hidden = false; runDiagnose(); };
-$('roast').onchange = () => { if (current) render(current); };
-$('file').onchange = async (e) => {
-  const f = e.target.files[0];
+function updateStats() {
+  const text = $('log').value;
+  const stats = $('log-stats'), clear = $('clear');
+  if (!text) { stats.hidden = true; clear.hidden = true; return; }
+  const lines = text.split('\n').length;
+  stats.textContent = lines.toLocaleString() + ' lines · ' + Math.max(1, Math.round(text.length / 1024)) + ' KB';
+  stats.hidden = false; clear.hidden = false;
+}
+async function loadFile(f) {
   if (!f) return;
   $('log').value = await f.text();
   $('sample-note').hidden = true;
+  updateStats();
   runDiagnose();
+}
+
+$('diagnose').onclick = runDiagnose;
+$('sample').onclick = () => { $('log').value = SAMPLE; $('sample-note').hidden = false; updateStats(); runDiagnose(); };
+$('log').addEventListener('input', updateStats);
+$('log').addEventListener('keydown', (e) => {
+  if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') { e.preventDefault(); runDiagnose(); }
+});
+$('clear').onclick = () => {
+  $('log').value = ''; $('sample-note').hidden = true; updateStats(); $('log').focus();
 };
+const card = $('input-card');
+['dragenter', 'dragover'].forEach((t) => card.addEventListener(t, (e) => { e.preventDefault(); card.classList.add('drag-over'); }));
+['dragleave', 'drop'].forEach((t) => card.addEventListener(t, (e) => { e.preventDefault(); card.classList.remove('drag-over'); }));
+card.addEventListener('drop', (e) => loadFile(e.dataTransfer.files && e.dataTransfer.files[0]));
+$('roast').onchange = () => { if (current) render(current); };
+$('file').onchange = (e) => loadFile(e.target.files[0]);
 renderCounter();
 fromHash();

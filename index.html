@@ -12,31 +12,48 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<nav class="nav">
+  <span class="wordmark">CrashMD</span>
+  <span class="counter" id="counter" title="Counts on this device for now; server counter comes with the API">Diagnosed 0 logs · Fixed 0</span>
+</nav>
+
 <main class="wrap">
-  <header>
-    <h1>🩺 CrashMD</h1>
-    <p class="tag">Your modpack flatlined? Paste the crash log. I'll read the autopsy, quote the evidence, and prescribe the fix — no invented mods, no 'have you tried removing everything?'</p>
-    <p class="counter" id="counter" title="Counts on this device for now; server counter comes with the API">Diagnosed 0 logs · Fixed 0</p>
+  <header class="hero">
+    <h1>Your modpack flatlined.<br><span class="hero-sub">Paste the log. Get the fix.</span></h1>
+    <p class="tag">I'll read the autopsy, quote the evidence, and prescribe the exact steps — no invented mods, no “have you tried removing everything?”</p>
+    <p class="trust"><span>Rules first</span><span>Evidence quoted verbatim</span><span>AI only as labelled fallback</span></p>
   </header>
 
-  <section class="card">
-    <label for="log">The patient: crash report or latest.log</label>
+  <section class="card" id="input-card" aria-label="Crash log input">
+    <div class="card-head">
+      <div>
+        <label class="card-label" for="log">The patient</label>
+        <p class="card-sub">Crash report or latest.log — the whole file. Paste it, upload it, or drop it here.</p>
+      </div>
+      <div class="log-tools">
+        <span class="log-stats" id="log-stats" hidden></span>
+        <button id="clear" class="linklike small" hidden>Clear</button>
+      </div>
+    </div>
     <textarea id="log" rows="12" spellcheck="false" placeholder="Paste the WHOLE file (crash-reports/crash-*.txt or logs/latest.log). The last 3 lines are gossip; the full log is evidence."></textarea>
     <div class="row">
-      <button id="diagnose" class="primary">🩺 Diagnose it</button>
-      <label class="btn" for="file">Upload .log / .txt</label>
+      <button id="diagnose" class="primary" title="Shortcut: Cmd/Ctrl + Enter">Diagnose it</button>
+      <label class="btn secondary" for="file">Upload .log / .txt</label>
       <input id="file" type="file" accept=".log,.txt,text/plain" hidden>
-      <button id="sample" class="ghost">No log handy? Try a sample corpse</button>
-      <label class="roast"><input type="checkbox" id="roast"> 🔥 Roast mode (bedside manner: off)</label>
+      <button id="sample" class="linklike">Try a sample corpse</button>
+      <label class="roast">
+        <span>Roast mode</span>
+        <span class="switch"><input type="checkbox" id="roast"><span class="track" aria-hidden="true"></span></span>
+      </label>
     </div>
-    <p class="hint" id="sample-note" hidden>Sample below is <strong>synthetic</strong> (written for demo, not a real player's log).</p>
-    <p class="hint">Privacy, plainly: known signatures match locally in your browser. Only unmatched logs go to the diagnosis API for the labelled AI fallback — scrub server IPs/usernames first if that matters to you.</p>
+    <p class="hint" id="sample-note" hidden>Sample above is <strong>synthetic</strong> (written for demo, not a real player's log).</p>
+    <p class="hint">Privacy, plainly: known signatures match locally in your browser. Only unmatched logs go to the diagnosis API for the labelled AI fallback — scrub server IPs and usernames first if that matters to you.</p>
   </section>
 
   <section id="result" class="card prescription" hidden aria-live="polite"></section>
 
   <footer>
-    <p>How the clinic works: deterministic rules first (labelled <em>known issue</em>, evidence quoted verbatim), AI only as labelled fallback (<em>AI inference</em>). If the log can't prove it, we say so — a confident wrong answer is just a second crash with better formatting.</p>
+    <p>How the clinic works: deterministic rules first, labelled <em>known issue</em> with evidence quoted verbatim. AI only as a labelled fallback. If the log can't prove it, we say so — a confident wrong answer is just a second crash with better formatting.</p>
   </footer>
 </main>
 <script src="parser.js"></script>
