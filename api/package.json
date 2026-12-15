@@ -1,0 +1,1 @@
+{"description":"CrashMD diagnosis API (Azure Functions)","engines":{"node":">=18"},"main":"diagnose/index.js","name":"crashmd-api","private":true,"scripts":{"build":"echo 'no build step'"},"version":"1.0.0"}
