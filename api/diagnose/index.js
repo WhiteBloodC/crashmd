@@ -33,6 +33,25 @@ module.exports = async function (context, req) {
     return;
   }
 
+  // Rate limit AI calls: per client (IP + session header) and a global
+  // daily cap, so the public endpoint cannot burn the model budget.
+  // In-memory per Function instance — best effort, resets on cold start.
+  const now = Date.now();
+  const clientId = String((req.headers && (req.headers['x-forwarded-for'] || ''))).split(',')[0].trim()
+    + '|' + String((req.headers && req.headers['x-session-id']) || '');
+  globalThis.__aiHits = globalThis.__aiHits || new Map();
+  const hits = (globalThis.__aiHits.get(clientId) || []).filter(t => now - t < 10 * 60 * 1000);
+  const dayKey = new Date(now).toISOString().slice(0, 10);
+  globalThis.__aiDay = globalThis.__aiDay || { day: dayKey, count: 0 };
+  if (globalThis.__aiDay.day !== dayKey) globalThis.__aiDay = { day: dayKey, count: 0 };
+  if (hits.length >= 10 || globalThis.__aiDay.count >= 300) {
+    context.res = { status: 200, body: { ...rule, rateLimited: true } };
+    return;
+  }
+  hits.push(now);
+  globalThis.__aiHits.set(clientId, hits);
+  globalThis.__aiDay.count++;
+
   const key = process.env.AI_API_KEY;
   const endpoint = process.env.AI_ENDPOINT; // e.g. Nebius Token Factory chat-completions URL
   const model = process.env.AI_MODEL || 'gpt-4o-mini';
