@@ -52,7 +52,7 @@ async function tableFetch(conn, method, resource, path, body) {
 async function ensureTable(conn) {
   const res = await tableFetch(conn, 'POST', 'Tables', '/Tables', { TableName: TABLE });
   // 201 created, 409 already exists — both fine.
-  if (res.status !== 201 && res.status !== 409) throw new Error('table create ' + res.status);
+  if (res.status !== 201 && res.status !== 409) throw new Error('table create ' + res.status + ' ' + (await res.text()).slice(0, 300));
 }
 
 function validate(body) {
@@ -89,7 +89,7 @@ async function listEvents(conn) {
     let path = '/' + TABLE + "()?$filter=(PartitionKey%20eq%20'event'%20or%20PartitionKey%20eq%20'feedback')&$select=type,category,source";
     if (nextPk) path += '&NextPartitionKey=' + encodeURIComponent(nextPk) + '&NextRowKey=' + encodeURIComponent(nextRk);
     const res = await tableFetch(conn, 'GET', TABLE, path);
-    if (!res.ok) throw new Error('query ' + res.status);
+    if (!res.ok) throw new Error('query ' + res.status + ' ' + (await res.text()).slice(0, 300));
     const data = await res.json();
     out.push(...(data.value || []));
     nextPk = res.headers.get('x-ms-continuation-nextpartitionkey');
@@ -132,11 +132,11 @@ module.exports = async function (context, req) {
     };
     if (v.comment) entity.comment = v.comment;
     const res = await tableFetch(conn, 'POST', TABLE, '/' + TABLE, entity);
-    if (!res.ok) throw new Error('insert ' + res.status);
+    if (!res.ok) throw new Error('insert ' + res.status + ' ' + (await res.text()).slice(0, 300));
     context.res = { status: 201, body: { ok: true } };
   } catch (e) {
     context.log && context.log('stats error', e && e.message);
-    context.res = { status: 502, body: { error: 'stats unavailable' } };
+    context.res = { status: 502, body: { error: 'stats unavailable', detail: String(e && e.message).slice(0, 400) } };
   }
 };
 
