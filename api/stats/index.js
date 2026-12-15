@@ -88,7 +88,7 @@ async function listEvents(conn) {
   for (let page = 0; page < 20; page++) {
     let path = '/' + TABLE + "()?$filter=(PartitionKey%20eq%20'event'%20or%20PartitionKey%20eq%20'feedback')&$select=type,category,source";
     if (nextPk) path += '&NextPartitionKey=' + encodeURIComponent(nextPk) + '&NextRowKey=' + encodeURIComponent(nextRk);
-    const res = await tableFetch(conn, 'GET', TABLE, path);
+    const res = await tableFetch(conn, 'GET', TABLE + '()', path);
     if (!res.ok) throw new Error('query ' + res.status + ' ' + (await res.text()).slice(0, 300));
     const data = await res.json();
     out.push(...(data.value || []));
