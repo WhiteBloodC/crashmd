@@ -1,0 +1,27 @@
+:root { color-scheme: light dark; --bg:#0f172a; --card:#1e293b; --text:#e2e8f0; --muted:#94a3b8; --accent:#38bdf8; --rx:#f8fafc; }
+@media (prefers-color-scheme: light) { :root { --bg:#f1f5f9; --card:#ffffff; --text:#0f172a; --muted:#64748b; --accent:#0284c7; --rx:#fffbeb; } }
+* { box-sizing: border-box; }
+body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); color:var(--text); }
+.wrap { max-width: 860px; margin: 0 auto; padding: 24px 16px 48px; }
+header h1 { font-size: 2.4rem; margin: 8px 0 4px; }
+.tag { color: var(--muted); margin: 0 0 8px; }
+.counter { font-weight: 600; color: var(--accent); }
+.card { background: var(--card); border-radius: 14px; padding: 18px; margin: 18px 0; box-shadow: 0 4px 24px rgba(0,0,0,.18); }
+label { font-weight: 600; }
+textarea { width:100%; margin-top:8px; padding:12px; border-radius:10px; border:1px solid var(--muted); background:transparent; color:inherit; font-family: ui-monospace, Menlo, Consolas, monospace; font-size:.85rem; }
+.row { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:12px; }
+button, .btn { font:inherit; font-weight:600; padding:10px 16px; border-radius:10px; border:1px solid var(--muted); background:transparent; color:inherit; cursor:pointer; }
+button.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+button:disabled { opacity:.5; cursor:default; }
+.roast { font-weight:400; }
+.hint { color:var(--muted); font-size:.9rem; }
+.prescription { background: var(--rx); color:#1c1917; border-top: 6px solid var(--accent); }
+.rx-head { display:flex; gap:12px; align-items:baseline; }
+.rx { font-size:2rem; font-weight:700; }
+.rx-head h2 { margin:0; font-size:1.35rem; }
+dl { display:grid; grid-template-columns:130px 1fr; gap:6px 14px; }
+dt { font-weight:700; } dd { margin:0; }
+.evidence { font-family: ui-monospace, Menlo, Consolas, monospace; font-size:.8rem; overflow-wrap:anywhere; }
+.orders { font-style:italic; }
+footer { color:var(--muted); font-size:.9rem; }
+@media (max-width:560px){ dl{grid-template-columns:1fr} dt{margin-top:6px} }

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CrashMD — Minecraft Crash Log Doctor</title>
+<meta name="description" content="Paste a Minecraft crash log. Get a prescription: what broke, the evidence, and the exact fix steps.">
+<meta property="og:title" content="CrashMD — Minecraft Crash Log Doctor">
+<meta property="og:description" content="Paste a crash log, get a prescription: what broke, the evidence from your log, and the exact fix steps. No invented mods.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <h1>🩺 CrashMD</h1>
+    <p class="tag">The Minecraft crash-log doctor. Paste the log — get a prescription, not a stack trace.</p>
+    <p class="counter" id="counter" title="Counts on this device for now; server counter comes with the API">Diagnosed 0 logs · Fixed 0</p>
+  </header>
+
+  <section class="card">
+    <label for="log">Your crash report or latest.log</label>
+    <textarea id="log" rows="12" spellcheck="false" placeholder="Paste the full crash report (crash-reports/…) or logs/latest.log here. The whole file — the diagnosis lives in the details."></textarea>
+    <div class="row">
+      <button id="diagnose" class="primary">Diagnose</button>
+      <label class="btn" for="file">Upload .log / .txt</label>
+      <input id="file" type="file" accept=".log,.txt,text/plain" hidden>
+      <button id="sample" class="ghost">Try a sample log</button>
+      <label class="roast"><input type="checkbox" id="roast"> Roast mode</label>
+    </div>
+    <p class="hint" id="sample-note" hidden>Sample below is <strong>synthetic</strong> (written for demo, not a real player's log).</p>
+    <p class="hint">Known signatures are matched in your browser. Only if the rules cannot match is the log sent to the diagnosis API for the labelled AI fallback — remove anything private (server addresses, usernames) before pasting if that matters to you.</p>
+  </section>
+
+  <section id="result" class="card prescription" hidden aria-live="polite"></section>
+
+  <footer>
+    <p>Rules-first diagnosis: known crash signatures are matched locally and labelled
+    <em>known issue</em>. Anything the rules cannot prove is said plainly — no invented mods.
+    AI fallback (labelled <em>AI inference</em>) arrives via the API; the key never lives in this page.</p>
+  </footer>
+</main>
+<script src="parser.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

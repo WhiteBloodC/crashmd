@@ -1,0 +1,1 @@
+{"globalHeaders":{"Referrer-Policy":"no-referrer","X-Content-Type-Options":"nosniff"},"mimeTypes":{".log":"text/plain"},"navigationFallback":{"rewrite":"/index.html"},"routes":[{"methods":["POST"],"route":"/api/*"}]}
