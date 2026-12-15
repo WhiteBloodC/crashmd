@@ -136,7 +136,7 @@ module.exports = async function (context, req) {
     context.res = { status: 201, body: { ok: true } };
   } catch (e) {
     context.log && context.log('stats error', e && e.message);
-    context.res = { status: 502, body: { error: 'stats unavailable', detail: String(e && e.message).slice(0, 400) } };
+    context.res = { status: 502, body: { error: 'stats unavailable' } };
   }
 };
 
