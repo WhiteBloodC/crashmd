@@ -116,6 +116,18 @@ module.exports = async function (context, req) {
       };
       return;
     }
+    // Rate-limit writes per client so counts/feedback cannot be spammed.
+    const nowMs = Date.now();
+    const clientId = String((req.headers && (req.headers['x-forwarded-for'] || ''))).split(',')[0].trim()
+      + '|' + String((req.headers && req.headers['x-session-id']) || '');
+    globalThis.__statHits = globalThis.__statHits || new Map();
+    const hits = (globalThis.__statHits.get(clientId) || []).filter(t => nowMs - t < 10 * 60 * 1000);
+    if (hits.length >= 30) {
+      context.res = { status: 429, body: { error: 'rate limited' } };
+      return;
+    }
+    hits.push(nowMs);
+    globalThis.__statHits.set(clientId, hits);
     const v = validate(req.body);
     if (!v) {
       context.res = { status: 400, body: { error: 'invalid event' } };
