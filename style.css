@@ -245,3 +245,13 @@ footer { border-top: 1px solid var(--hairline); padding-top: 22px; }
   button.linklike { padding: 10px 4px; }
 }
 body { background-repeat: no-repeat; }
+
+/* Feedback row in the prescription card */
+.feedback { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--hairline); }
+.feedback-input {
+  flex: 1 1 260px; font: inherit; font-size: 0.95rem;
+  padding: 11px 16px; border: none; border-radius: 980px;
+  background: var(--inset); color: inherit; min-height: 44px;
+}
+.feedback-input::placeholder { color: var(--secondary); }
+.feedback-input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }

@@ -35,9 +35,33 @@ function counts() {
   catch { return { diagnosed: 0, fixed: 0 }; }
 }
 function saveCounts(c) { try { localStorage.setItem('crashmd-counts', JSON.stringify(c)); } catch {} renderCounter(); }
+let serverTotals = null;
 function renderCounter() {
+  if (serverTotals) {
+    $('counter').textContent = `Diagnosed ${serverTotals.diagnosed} log${serverTotals.diagnosed === 1 ? '' : 's'} · Fixed ${serverTotals.fixed}`;
+    $('counter').title = 'Anonymous totals across all visitors. Sample logs are not counted.';
+    return;
+  }
   const c = counts();
   $('counter').textContent = `Diagnosed ${c.diagnosed} log${c.diagnosed === 1 ? '' : 's'} · Fixed ${c.fixed} (on this device)`;
+}
+async function loadServerStats() {
+  try {
+    const res = await fetch('/api/stats');
+    if (!res.ok) return;
+    serverTotals = await res.json();
+    renderCounter();
+  } catch { /* local counter stays */ }
+}
+/* Anonymous event only: type + category id + source label. Never the log. */
+function postStat(event, category, source, comment) {
+  try {
+    fetch('/api/stats', {
+      method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ event, category: category || 'unknown', source: source || 'web', comment: comment || '' }),
+      keepalive: true,
+    }).then(() => loadServerStats()).catch(() => {});
+  } catch { /* stats must never break diagnosis */ }
 }
 
 function el(tag, text, cls) {
@@ -120,6 +144,25 @@ function render(d) {
   };
   actions.append(fixedBtn, notBtn, shareBtn, note);
   box.append(actions);
+
+  const fb = el('div', null, 'feedback');
+  const fbInput = el('input', null, 'feedback-input');
+  fbInput.type = 'text'; fbInput.maxLength = 500;
+  fbInput.placeholder = 'Optional: one line of feedback (no personal info, please)';
+  fbInput.setAttribute('aria-label', 'Optional feedback');
+  const fbBtn = el('button', 'Send feedback', 'ghost');
+  const fbNote = el('span', '', 'hint');
+  fbBtn.onclick = async () => {
+    const text = fbInput.value.trim();
+    if (!text) { fbInput.focus(); return; }
+    fbBtn.disabled = true;
+    postStat('feedback', d.id, 'web', text);
+    fbInput.value = '';
+    fbNote.textContent = 'Thanks — feedback sent.';
+    fbBtn.disabled = false;
+  };
+  fb.append(fbInput, fbBtn, fbNote);
+  box.append(fb);
   box.classList.remove('enter'); void box.offsetWidth; box.classList.add('enter');
   box.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
@@ -129,6 +172,7 @@ function vote(fixed, a, b, note) {
   voted = true;
   a.disabled = b.disabled = true;
   if (fixed) { const c = counts(); c.fixed++; saveCounts(c); }
+  postStat(fixed ? 'fixed' : 'still-crashing', current && current.id, 'web');
   note.textContent = fixed
     ? ($('roast').checked ? ROAST.fixed : 'Glad it worked. Share the link so the next player finds it faster.')
     : 'Sorry it is still crashing — paste the NEW log above and diagnose again. CrashMD will compare it with this one: same crash, or a changed error (which usually means progress).';
@@ -167,7 +211,7 @@ async function aiFallback(logText, ruleResult) {
   return ruleResult;
 }
 
-async function runDiagnose() {
+async function runDiagnose(isSample) {
   const text = $('log').value;
   if (!text.trim()) { $('log').focus(); return; }
   const btn = $('diagnose');
@@ -179,6 +223,7 @@ async function runDiagnose() {
     if (previous) result.comparison = window.CrashMD.compareDiagnoses(previous, result);
     previous = result;
     render(result);
+    postStat('diagnosed', result.id, isSample ? 'sample' : (result.source === 'ai-inference' ? 'ai' : 'rule'));
   } finally {
     btn.disabled = false; btn.textContent = 'Diagnose it';
   }
@@ -197,14 +242,14 @@ async function loadFile(f) {
   $('log').value = await f.text();
   $('sample-note').hidden = true;
   updateStats();
-  runDiagnose();
+  runDiagnose(false);
 }
 
-$('diagnose').onclick = runDiagnose;
-$('sample').onclick = () => { $('log').value = SAMPLE; $('sample-note').hidden = false; updateStats(); runDiagnose(); };
+$('diagnose').onclick = () => runDiagnose(false);
+$('sample').onclick = () => { $('log').value = SAMPLE; $('sample-note').hidden = false; updateStats(); runDiagnose(true); };
 $('log').addEventListener('input', updateStats);
 $('log').addEventListener('keydown', (e) => {
-  if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') { e.preventDefault(); runDiagnose(); }
+  if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') { e.preventDefault(); runDiagnose(false); }
 });
 $('clear').onclick = () => {
   $('log').value = ''; $('sample-note').hidden = true; updateStats(); $('log').focus();
@@ -216,4 +261,5 @@ card.addEventListener('drop', (e) => loadFile(e.dataTransfer.files && e.dataTran
 $('roast').onchange = () => { if (current) render(current); };
 $('file').onchange = (e) => loadFile(e.target.files[0]);
 renderCounter();
+loadServerStats();
 fromHash();
