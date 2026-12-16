@@ -22,9 +22,9 @@ const SAMPLE = [
 ].join('\n');
 
 const ROAST = {
-  intro: 'Diagnosis, but make it hurt:',
+  intro: 'Diagnosis, but make it hurt. You installed 200 mods and read zero error messages:',
   ordersPrefix: "Doctor's orders (non-negotiable): ",
-  fixed: 'It lives. Miraculous.',
+  fixed: 'It lives. Against all odds and several mod authors.',
 };
 let current = null;      // current diagnosis object
 let previous = null;     // diagnosis before this one, for second-log comparison
