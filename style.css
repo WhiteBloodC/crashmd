@@ -356,3 +356,6 @@ header.hero .tag{max-width:620px;margin:14px auto 0;font-size:1.05rem;line-heigh
 @media (max-width:560px){.card-head{flex-direction:column;gap:6px}.log-tools{align-self:flex-end}}
 .evidence li{background:#1e1e1e;color:#e8e8e8;border:1px solid #4a4a4a;border-radius:0}
 .conf{color:#fff!important}
+
+/* Lang toggle top-right corner */
+#lang-toggle{position:fixed;top:14px;right:16px;z-index:50;float:none!important;margin:0}
