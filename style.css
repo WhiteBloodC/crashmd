@@ -320,3 +320,24 @@ button:hover,.btn:hover{filter:brightness(1.08)}
 .switch .track::after{background:#e6e6e6;border:2px solid #1e1e1e;box-shadow:inset 0 2px 0 #fff}
 .switch input:checked + .track{background:#52a535}
 .tag,.hint,footer{color:#e8e8e8}
+
+/* Mobile layout */
+@media (max-width:640px){
+ .wrap{padding:16px 12px 40px}
+ header.hero{padding-top:8px}
+ header h1{font-size:1.9rem;line-height:1.15}
+ #lang-toggle{float:none!important;display:block;margin:0 0 12px auto}
+ .row{flex-direction:column;align-items:stretch}
+ .row button,.row .btn{width:100%;text-align:center}
+ .roast{margin-left:0;justify-content:space-between;width:100%}
+ textarea{min-height:180px;font-size:16px}
+ .card{padding:16px}
+ dl{grid-template-columns:1fr}
+}
+
+/* Fix hero band + type scale */
+body{background:#2b2b2b}
+header.hero{background:#3c8527;margin:-24px -16px 20px;padding:28px 16px 22px}
+header h1{font-family:system-ui,-apple-system,sans-serif;font-size:2.6rem;line-height:1.08;text-shadow:2px 2px 0 rgba(0,0,0,.35)}
+.hero-sub{color:#dff5d2}
+@media (max-width:640px){header h1{font-size:2rem}header.hero{margin:-16px -12px 16px;padding:22px 14px 18px}}
