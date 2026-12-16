@@ -362,3 +362,10 @@ header.hero .tag{max-width:620px;margin:14px auto 0;font-size:1.05rem;line-heigh
 
 /* Lang toggle in flow, not overlay */
 #lang-toggle{position:static;display:block;margin:0 0 12px auto}
+
+/* Top bar layout */
+.nav{display:flex;align-items:center;gap:16px;padding:14px 20px;max-width:960px;margin:0 auto}
+.wordmark{font-weight:800;font-size:1.2rem;margin-right:auto}
+#lang-toggle{position:static;display:inline-block;margin:0;padding:8px 14px}
+.counter{padding:6px 10px;white-space:nowrap}
+@media(max-width:640px){.nav{flex-wrap:wrap}.counter{order:3}}
