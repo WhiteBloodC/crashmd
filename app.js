@@ -223,7 +223,7 @@ async function runDiagnose(isSample) {
   const text = $('log').value;
   if (!text.trim()) { $('log').focus(); return; }
   const btn = $('diagnose');
-  btn.disabled = true; btn.textContent = 'Diagnosing…';
+  btn.disabled = true; btn.textContent = '⛏️ Mining the log…';
   try {
     const rule = window.CrashMD.diagnose(text);
     const c = counts(); c.diagnosed++; saveCounts(c);
@@ -233,7 +233,7 @@ async function runDiagnose(isSample) {
     render(result);
     postStat('diagnosed', result.id, isSample ? 'sample' : (result.source === 'ai-inference' ? 'ai' : 'rule'));
   } finally {
-    btn.disabled = false; btn.textContent = 'Diagnose it';
+    btn.disabled = false; btn.textContent = '🩺 Diagnose it';
   }
 }
 

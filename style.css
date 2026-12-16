@@ -265,3 +265,21 @@ button.primary:active{transform:translateY(3px);box-shadow:0 1px 0 #2f6b1a}
 textarea{background:repeating-linear-gradient(0deg,transparent,transparent 23px,rgba(148,163,184,.12) 24px)}
 .prescription{border-top:8px solid var(--grass);background:linear-gradient(180deg,#f7f3df,#fffbeb)}
 .counter{border-color:var(--diamond);color:var(--diamond)}
+
+/* Pixel style */
+*{border-radius:0!important}
+button,.btn{border:2px solid #000;box-shadow:inset 2px 2px 0 rgba(255,255,255,.45),inset -2px -2px 0 rgba(0,0,0,.35),3px 3px 0 rgba(0,0,0,.5);image-rendering:pixelated}
+button:active,.btn:active{transform:translate(2px,2px);box-shadow:inset 2px 2px 0 rgba(0,0,0,.35),1px 1px 0 rgba(0,0,0,.5)}
+.card{border:3px solid #000;box-shadow:6px 6px 0 rgba(0,0,0,.45)}
+textarea{border:3px solid #000}
+.counter{border:2px solid var(--diamond);box-shadow:3px 3px 0 rgba(0,0,0,.5)}
+h1,h2,h3{font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:.02em}
+
+/* Obvious interaction */
+button,.btn{cursor:pointer;transition:transform .06s,filter .12s}
+button:hover,.btn:hover{filter:brightness(1.15);transform:translate(-1px,-1px)}
+button:focus-visible,.btn:focus-visible,textarea:focus-visible{outline:3px solid var(--diamond);outline-offset:2px}
+textarea:focus{border-color:var(--grass)}
+.prescription{animation:rx-in .35s steps(6)}
+@keyframes rx-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+button:disabled{filter:grayscale(.6);cursor:wait}
