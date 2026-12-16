@@ -255,3 +255,13 @@ body { background-repeat: no-repeat; }
 }
 .feedback-input::placeholder { color: var(--secondary); }
 .feedback-input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+/* Minecraft flavour */
+:root{--grass:#5fae3f;--dirt:#8a5a33;--creeper:#44bd32;--diamond:#4aedd9;--redstone:#ff3b30}
+header h1{text-shadow:3px 3px 0 rgba(0,0,0,.45);font-family:ui-monospace,Menlo,Consolas,monospace}
+.card{border-radius:6px;box-shadow:0 6px 0 rgba(0,0,0,.35)}
+button.primary{background:linear-gradient(180deg,#7ed957,#4c9a2a);border:2px solid #2f6b1a;box-shadow:0 4px 0 #2f6b1a;color:#fff}
+button.primary:active{transform:translateY(3px);box-shadow:0 1px 0 #2f6b1a}
+textarea{background:repeating-linear-gradient(0deg,transparent,transparent 23px,rgba(148,163,184,.12) 24px)}
+.prescription{border-top:8px solid var(--grass);background:linear-gradient(180deg,#f7f3df,#fffbeb)}
+.counter{border-color:var(--diamond);color:var(--diamond)}
