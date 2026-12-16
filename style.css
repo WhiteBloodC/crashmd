@@ -346,3 +346,9 @@ header h1{font-family:system-ui,-apple-system,sans-serif;font-size:2.6rem;line-h
 .btn.secondary{background:#6f6f6f!important;color:#fff!important}
 #lang-toggle{background:#2f6b1a;color:#fff;padding:8px 14px}
 header.hero{position:relative}
+
+/* Hero text layout */
+header.hero .tag{max-width:620px;margin:14px auto 0;font-size:1.05rem;line-height:1.6;color:#fff;text-align:center}
+.trust{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;margin:16px auto 0;color:#eaffdf;font-size:.95rem}
+.trust span{color:#eaffdf}
+@media(max-width:640px){header.hero .tag{font-size:1rem;text-align:left}.trust{justify-content:flex-start}}
