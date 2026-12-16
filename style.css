@@ -306,3 +306,17 @@ textarea::placeholder{color:#8fa0ad}
 button,.btn{background:#242f3a;color:#f2f5f7}
 header h1{color:#fff}
 .counter{color:#4aedd9}
+
+/* Minecraft.net-inspired: lighter, cleaner chunky */
+:root{--bg:#2b2b2b;--card:#3a3a3a;--text:#ffffff;--muted:#d8d8d8;--accent:#52a535}
+body{background:linear-gradient(180deg,#3c8527 0,#3c8527 120px,#2b2b2b 120px);color:#fff}
+header{color:#fff}
+.card{background:#3a3a3a;border:2px solid #1e1e1e;box-shadow:0 4px 0 rgba(0,0,0,.4)}
+textarea{background:#222;color:#fff;border:2px solid #1e1e1e}
+button,.btn{background:#6f6f6f;color:#fff;border:2px solid #1e1e1e;box-shadow:inset 0 3px 0 rgba(255,255,255,.35),inset 0 -3px 0 rgba(0,0,0,.3);font-weight:700;padding:12px 20px}
+button.primary{background:#52a535;box-shadow:inset 0 3px 0 rgba(255,255,255,.4),inset 0 -4px 0 #2f6b1a}
+button:hover,.btn:hover{filter:brightness(1.08)}
+.switch .track{background:#555;border:2px solid #1e1e1e;box-shadow:inset 0 2px 0 rgba(0,0,0,.4)}
+.switch .track::after{background:#e6e6e6;border:2px solid #1e1e1e;box-shadow:inset 0 2px 0 #fff}
+.switch input:checked + .track{background:#52a535}
+.tag,.hint,footer{color:#e8e8e8}
