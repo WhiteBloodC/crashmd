@@ -255,7 +255,7 @@ async function loadFile(f) {
 
 $('diagnose').onclick = () => runDiagnose(false);
 $('sample').onclick = () => { $('log').value = SAMPLE; $('sample-note').hidden = false; updateStats(); runDiagnose(true); };
-$('log').addEventListener('input', updateStats);
+$('log').addEventListener('input', function(){updateStats(); var r=$('result'); if(r && !r.hidden){r.hidden=true;}});
 $('log').addEventListener('keydown', (e) => {
   if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') { e.preventDefault(); runDiagnose(false); }
 });
