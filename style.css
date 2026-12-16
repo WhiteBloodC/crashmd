@@ -341,3 +341,8 @@ header.hero{background:#3c8527;margin:-24px -16px 20px;padding:28px 16px 22px}
 header h1{font-family:system-ui,-apple-system,sans-serif;font-size:2.6rem;line-height:1.08;text-shadow:2px 2px 0 rgba(0,0,0,.35)}
 .hero-sub{color:#dff5d2}
 @media (max-width:640px){header h1{font-size:2rem}header.hero{margin:-16px -12px 16px;padding:22px 14px 18px}}
+
+/* Button colour consistency */
+.btn.secondary{background:#6f6f6f!important;color:#fff!important}
+#lang-toggle{background:#2f6b1a;color:#fff;padding:8px 14px}
+header.hero{position:relative}
