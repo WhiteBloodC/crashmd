@@ -295,3 +295,14 @@ button.primary,.btn.primary{background:linear-gradient(180deg,#8ee063,#5fae3f);c
 .switch .track::after{border-radius:0!important;width:22px;height:22px;top:1px;left:1px;background:linear-gradient(180deg,#d9d9d9,#8c8c8c);border:2px solid #000;box-shadow:inset 2px 2px 0 rgba(255,255,255,.6)}
 .switch input:checked + .track{background:var(--grass)}
 .switch input:checked + .track::after{transform:translateX(24px);background:linear-gradient(180deg,#b6f09a,#7ed957)}
+
+/* Calm background + readable text */
+:root{--bg:#101418;--card:#1a2129;--text:#f2f5f7;--muted:#b6c2cc;--accent:#7ed957}
+body{background:#101418;background-image:radial-gradient(800px 400px at 50% -10%,rgba(126,217,87,.14),transparent 60%)}
+.card{background:#1a2129;color:var(--text)}
+.tag,.hint,footer{color:var(--muted)}
+textarea{color:#f2f5f7;background:#12181f}
+textarea::placeholder{color:#8fa0ad}
+button,.btn{background:#242f3a;color:#f2f5f7}
+header h1{color:#fff}
+.counter{color:#4aedd9}
