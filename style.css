@@ -359,3 +359,6 @@ header.hero .tag{max-width:620px;margin:14px auto 0;font-size:1.05rem;line-heigh
 
 /* Lang toggle top-right corner */
 #lang-toggle{position:fixed;top:14px;right:16px;z-index:50;float:none!important;margin:0}
+
+/* Lang toggle in flow, not overlay */
+#lang-toggle{position:static;display:block;margin:0 0 12px auto}
