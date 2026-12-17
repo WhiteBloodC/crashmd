@@ -376,7 +376,7 @@ function sessionId() {
 }
 
 async function aiFallback(logText, ruleResult) {
-  if (ruleResult.id !== 'no-match' && ruleResult.id !== 'insufficient') return ruleResult;
+  if (ruleResult.id !== 'no-match') return ruleResult;
   try {
     const res = await fetch('/api/diagnose', {
       method: 'POST', headers: { 'content-type': 'application/json', 'x-session-id': sessionId() },
