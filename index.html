@@ -80,5 +80,5 @@ function trNode(root){var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT)
 new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1)trNode(n);else if(n.nodeType===3){var v=trText(n.textContent);if(v!==n.textContent)n.textContent=v;}});if(m.type==='characterData'){var v=trText(m.target.textContent);if(v!==m.target.textContent)m.target.textContent=v;}});}).observe(document.body,{childList:true,subtree:true,characterData:true});
 document.getElementById('lang-toggle').addEventListener('click',function(){zh=!zh;window.__crashmdZh=zh;document.documentElement.lang=zh?'zh':'en';this.textContent=zh?'EN':'中文';window.dispatchEvent(new Event('crashmd-lang'));var ta=document.querySelector('textarea');if(ta)ta.placeholder=zh?PH_ZH:PH_EN;trNode(document.body);});})();
 </script>
-</body>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3a536e839b0646549dbac2abf9cf01d6"}'></script><!-- End Cloudflare Web Analytics --></body>
 </html>
